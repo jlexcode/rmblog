@@ -7,7 +7,8 @@
       "Bash(pkill -f \"http.server 8000\")",
       "Bash(pkill -f \"python3 -m http.server\")",
       "Bash(grep -v \"node_modules\\\\|class=\\\\\"post-link\\\\|class=\\\\\"\\\\$1 post-link\\\\|posts/\")",
-      "Bash(grep -v 'class=\"post-link\\\\|class=\"$1 post-link')"
+      "Bash(grep -v 'class=\"post-link\\\\|class=\"$1 post-link')",
+      "Bash(node --check build-posts.js)"
     ]
   }
 }

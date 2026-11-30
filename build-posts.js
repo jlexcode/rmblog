@@ -66,7 +66,9 @@ function styleContent(html) {
     .replace(/<img(?![a-zA-Z])(?!\s+class)/g, '<img class="w-full rounded-lg shadow-sm"')
     // Style links
     .replace(/<a\s+([^>]*?)>/g, (match, attributes) => {
-      if (attributes.includes('class=')) {
+      if (attributes.includes('post-link')) {
+        return match
+      } else if (attributes.includes('class=')) {
         return match.replace(/class="([^"]*?)"/, 'class="$1 post-link"')
       } else {
         return `<a ${attributes} class="post-link">`
@@ -430,12 +432,6 @@ function predictionsPageHtml(intro, snapshots) {
         </header>
 
         <main class="space-y-8">
-            <section>
-                <h2 class="text-xl font-normal text-black mb-3 font-['Space_Mono']">Methods in brief</h2>
-                <div class="text-black leading-relaxed font-['Inter']">
-                    Predictions come from <span class="font-['Space_Mono']">experience-6</span>, an ensemble of transformer-based models trained to learn the justices' preferences from party filings, lower-court decisions, oral argument, and amicus briefs. The model uses only information available up to the day of oral argument. Validated against a held-out term (OT2025), it reached 89 percent vote-level and 91 percent case-level accuracy; its uncertainty intervals are calibrated to capture the correct outcome about 90 percent of the time. <a href="/methods.html" class="post-link hover:underline">Full methodology</a>
-                </div>
-            </section>
             ${introHtml}
             ${snapshotsHtml}
             ${pastTermsHtml}
@@ -452,7 +448,7 @@ async function generatePredictionsPage() {
   console.log('Fetching predictions from Supabase...')
 
   // Optional editable page intro — predictions_table id=1 (legacy blob, now
-  // rendered between "Methods in brief" and the snapshots).
+  // rendered above the snapshots).
   let intro = ''
   const { data: predictions, error: introError } = await supabase
     .from('predictions_table')
